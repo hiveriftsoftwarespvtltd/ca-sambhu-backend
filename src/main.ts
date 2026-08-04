@@ -33,11 +33,11 @@ async function bootstrap() {
 
   app.enableCors({
     origin: (origin, callback) => {
-      // Allow requests with no origin or matching domain/subdomains
+      // Explicitly allow https://shambhukumar.co.in and any subdomains
       if (
         !origin ||
         allowedOrigins.includes(origin) ||
-        origin.endsWith("shambhukumar.co.in") ||
+        origin.includes("shambhukumar.co.in") ||
         process.env.NODE_ENV !== "production"
       ) {
         callback(null, true);

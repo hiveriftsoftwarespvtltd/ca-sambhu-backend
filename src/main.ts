@@ -28,12 +28,18 @@ async function bootstrap() {
     "http://127.0.0.1:5173",
     "https://shambhukumar.co.in",
     "https://www.shambhukumar.co.in",
+    "https://api.shambhukumar.co.in",
   ].filter(Boolean);
 
   app.enableCors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (like mobile apps, Postman, or server-to-server)
-      if (!origin || allowedOrigins.includes(origin) || process.env.NODE_ENV !== "production") {
+      // Allow requests with no origin or matching domain/subdomains
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        origin.endsWith("shambhukumar.co.in") ||
+        process.env.NODE_ENV !== "production"
+      ) {
         callback(null, true);
       } else {
         callback(new Error(`CORS blocked for origin: ${origin}`));

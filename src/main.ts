@@ -16,7 +16,7 @@ async function bootstrap() {
   const port = configService.get<number>("port") || 5000;
 
   // Global prefix for all API routes
-  app.setGlobalPrefix("api");
+  app.setGlobalPrefix("shambhu_api");
 
   // Enable Cross-Origin Resource Sharing (CORS)
   const frontendUrl = configService.get<string>("frontendUrl");
@@ -28,18 +28,13 @@ async function bootstrap() {
     "http://127.0.0.1:5173",
     "https://shambhukumar.co.in",
     "https://www.shambhukumar.co.in",
-    "https://api.shambhukumar.co.in",
+    "https://shambhukumar.co.in"
   ].filter(Boolean);
 
   app.enableCors({
     origin: (origin, callback) => {
-      // Explicitly allow https://shambhukumar.co.in and any subdomains
-      if (
-        !origin ||
-        allowedOrigins.includes(origin) ||
-        origin.includes("shambhukumar.co.in") ||
-        process.env.NODE_ENV !== "production"
-      ) {
+      // Allow requests with no origin (like mobile apps, Postman, or server-to-server)
+      if (!origin || allowedOrigins.includes(origin) || process.env.NODE_ENV !== "production") {
         callback(null, true);
       } else {
         callback(new Error(`CORS blocked for origin: ${origin}`));
@@ -64,8 +59,7 @@ async function bootstrap() {
 
   await app.listen(port);
   logger.log(`===================================================`);
-  logger.log(` CA Shambhu API Server is running successfully!`);
-  logger.log(` URL: http://localhost:${port}/api`);
+  logger.log(`  Backend Server is running on: http://localhost:${port}/shambhu_api`);
   logger.log(`===================================================`);
 }
 

@@ -1,10 +1,12 @@
 import {
   Controller,
   Post,
+  Req,
   UseInterceptors,
   UploadedFile,
   BadRequestException,
 } from "@nestjs/common";
+import { Request } from "express";
 import { FileInterceptor } from "@nestjs/platform-express";
 import { diskStorage } from "multer";
 import { extname, join } from "path";
@@ -44,11 +46,14 @@ export class UploadController {
       },
     }),
   )
-  uploadFile(@UploadedFile() file: any) {
+  uploadFile(@UploadedFile() file: any, @Req() req: Request) {
     if (!file) {
       throw new BadRequestException("No file uploaded");
     }
-    const serverUrl = process.env.SERVER_BASE_URL || "http://localhost:4005";
+    const forwardedProto = (req.headers["x-forwarded-proto"] as string)?.split(",")[0]?.trim();
+    const proto = forwardedProto || req.protocol || "https";
+    const host = req.get("host");
+    const serverUrl = host ? `${proto}://${host}` : process.env.SERVER_BASE_URL || "https://api.shambhukumar.co.in";
     const cleanServerUrl = serverUrl.replace(/\/+$/, "");
     const url = `${cleanServerUrl}/uploads/${file.filename}`;
     return {

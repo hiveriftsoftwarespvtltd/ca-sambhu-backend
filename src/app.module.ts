@@ -19,6 +19,7 @@ import { ComplianceModule } from "./modules/compliance/compliance.module";
 import { InsightsModule } from "./modules/insights/insights.module";
 import { UploadModule } from "./modules/upload/upload.module";
 import { ConsultationsModule } from "./modules/consultations/consultations.module";
+import { HeroSlidesModule } from "./modules/hero-slides/hero-slides.module";
 
 @Module({
   imports: [
@@ -40,6 +41,7 @@ import { ConsultationsModule } from "./modules/consultations/consultations.modul
     InsightsModule,
     UploadModule,
     ConsultationsModule,
+    HeroSlidesModule,
   ],
   controllers: [AppController],
   providers: [
